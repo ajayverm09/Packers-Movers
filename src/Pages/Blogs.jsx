@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BlogData from "../Components/BlogsData";
-import BlogCard from "../components/BlogCard";
+import BlogCard from '../Components/BlogCard';
 import Navbar from "../Components/Navbar";
 import { motion } from "framer-motion";
 import BlogHero from "./BlogHero";
