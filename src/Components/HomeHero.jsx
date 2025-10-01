@@ -43,7 +43,7 @@ const HeroSlider = () => {
   const [activeIndex, setActiveIndex] = React.useState(0);
 
   return (
-    <div className="relative w-full h-[80vh] md:h-[90vh]">
+    <div className="relative overflow-hidden w-full h-[80vh] md:h-[90vh]">
       {/* Navbar positioned 10px from top */}
       <div className="absolute top-[10px] left-0 w-full z-20 px-4 md:px-8">
         <Navbar />
