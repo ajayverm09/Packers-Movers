@@ -22,14 +22,14 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="bg-white shadow-lg rounded-lg p-6 sm:p-8 md:p-12 w-full">
-      <h2 className="text-3xl font-semibold text-[#273679] mb-8 text-center md:text-left">
+    <div className="bg-white shadow-lg rounded-lg p-4 sm:p-6 md:p-8 lg:p-12 w-full">
+      <h2 className="text-2xl sm:text-3xl font-semibold text-[#273679] mb-6 sm:mb-8 text-center md:text-left">
         Get in Touch
       </h2>
 
       <form
         onSubmit={handleSubmit}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+        className="grid grid-cols-1 gap-4 sm:gap-6"
       >
         {/* Full Name */}
         <div className="flex flex-col">
@@ -43,7 +43,7 @@ const ContactForm = () => {
             value={formData.name}
             onChange={handleChange}
             required
-            className="border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e69034] transition"
+            className="border border-gray-300 rounded-md px-4 py-3 sm:py-3 focus:outline-none focus:ring-2 focus:ring-[#e69034] transition text-base"
           />
         </div>
 
@@ -59,12 +59,12 @@ const ContactForm = () => {
             value={formData.email}
             onChange={handleChange}
             required
-            className="border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e69034] transition"
+            className="border border-gray-300 rounded-md px-4 py-3 sm:py-3 focus:outline-none focus:ring-2 focus:ring-[#e69034] transition text-base"
           />
         </div>
 
         {/* Phone */}
-        <div className="flex flex-col md:col-span-2">
+        <div className="flex flex-col">
           <label htmlFor="phone" className="text-sm font-medium text-gray-700 mb-2">
             Phone
           </label>
@@ -75,12 +75,12 @@ const ContactForm = () => {
             value={formData.phone}
             onChange={handleChange}
             required
-            className="border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e69034] transition"
+            className="border border-gray-300 rounded-md px-4 py-3 sm:py-3 focus:outline-none focus:ring-2 focus:ring-[#e69034] transition text-base"
           />
         </div>
 
         {/* Message */}
-        <div className="flex flex-col md:col-span-2">
+        <div className="flex flex-col">
           <label htmlFor="message" className="text-sm font-medium text-gray-700 mb-2">
             Message
           </label>
@@ -91,15 +91,15 @@ const ContactForm = () => {
             value={formData.message}
             onChange={handleChange}
             required
-            className="border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#e69034] transition resize-none"
+            className="border border-gray-300 rounded-md px-4 py-3 sm:py-3 focus:outline-none focus:ring-2 focus:ring-[#e69034] transition resize-none text-base"
           ></textarea>
         </div>
 
         {/* Submit Button */}
-        <div className="md:col-span-2 flex justify-center md:justify-start">
+        <div className="flex justify-center md:justify-start mt-2">
           <button
             type="submit"
-            className="bg-[#e69034] hover:bg-[#273679] hover:scale-105 active:scale-100 text-white font-semibold px-8 py-3 rounded-md shadow-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#273679]/50"
+            className="w-full sm:w-auto bg-[#e69034] hover:bg-[#273679] hover:scale-105 active:scale-100 text-white font-semibold px-6 sm:px-8 py-3 rounded-md shadow-md transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#273679]/50"
           >
             Send Message
           </button>
