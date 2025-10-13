@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import BlogData from "../Components/BlogsData";
 import BlogCard from '../Components/BlogCard';
@@ -12,28 +12,76 @@ const fadeUp = {
 };
 
 const Blogs = () => {
-  const [currentPage, setCurrentPage] = useState(1);
-  const blogsPerPage = 4;
   const navigate = useNavigate();
 
+  // Reverse blogs to show newest first
   const reversedBlogs = [...BlogData].reverse();
-  const recentBlogs = reversedBlogs.slice(0, 4);
-  const paginatedBlogs = reversedBlogs.slice(4);
+  
+  // Featured blog (first blog)
+  const featuredBlog = reversedBlogs[0];
+  
+  // Recent blogs (next 3 blogs)
+  const recentBlogs = reversedBlogs.slice(1, 4);
 
-  const indexOfLastBlog = currentPage * blogsPerPage;
-  const indexOfFirstBlog = indexOfLastBlog - blogsPerPage;
-  const currentBlogs = paginatedBlogs.slice(indexOfFirstBlog, indexOfLastBlog);
-  const totalPages = Math.ceil(paginatedBlogs.length / blogsPerPage);
-
-  const goToPage = (pageNumber) => setCurrentPage(pageNumber);
   const goToBlogDetail = (id) => navigate(`/blogs/${id}`);
 
   return (
-    <div>
+    <div className="bg-gray-50">
       <Navbar />
-      <BlogHero/>
-      <div className="max-w-7xl mx-auto px-4 py-10">
-        <div className="flex flex-col lg:flex-row gap-12">
+      <BlogHero />
+      
+      {/* Featured Blog Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <motion.h2
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-[#E48824]"
+        >
+          Featured Blog
+        </motion.h2>
+        
+        {featuredBlog && (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="bg-white rounded-xl shadow-lg overflow-hidden mb-8 sm:mb-12"
+            onClick={() => goToBlogDetail(featuredBlog.id)}
+          >
+            <div className="md:flex">
+              <div className="md:w-2/3">
+                <img 
+                  src={featuredBlog.image} 
+                  alt={featuredBlog.title} 
+                  className="w-full h-48 sm:h-64 md:h-full object-cover" 
+                />
+              </div>
+              <div className="md:w-1/3 p-4 sm:p-6 md:p-8 bg-[#123075] text-white">
+                <div className="flex items-center mb-3 sm:mb-4">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold mr-2 sm:mr-3">
+                    {featuredBlog.author ? featuredBlog.author.charAt(0) : 'A'}
+                  </div>
+                  <div>
+                    <p className="text-xs sm:text-sm font-semibold">{featuredBlog.author || 'Admin'}</p>
+                    <p className="text-xs text-gray-300">{featuredBlog.date}</p>
+                  </div>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">{featuredBlog.title}</h3>
+                <p className="text-sm text-gray-200 mb-4 sm:mb-6 line-clamp-3 sm:line-clamp-4">{featuredBlog.description}</p>
+                <button className="bg-[#E48824] hover:bg-orange-600 text-white font-semibold py-2 px-4 sm:px-6 rounded-full transition duration-300 text-sm sm:text-base">
+                  Read Full Article
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </div>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
 
           {/* Recent Blogs */}
           <section className="lg:w-1/3">
@@ -42,32 +90,40 @@ const Blogs = () => {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeUp}
-              className="text-3xl font-semibold mb-6 text-[#E48824]"
+              className="text-2xl sm:text-3xl font-semibold mb-4 sm:mb-6 text-[#E48824]"
             >
               Recent Blogs
             </motion.h2>
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:gap-4">
               {recentBlogs.map((blog) => (
                 <motion.div
                   key={blog.id}
                   onClick={() => goToBlogDetail(blog.id)}
                   initial={{ opacity: 0, x: -20 }}
-                  whileHover={{ scale: 1.03 }}
+                  whileHover={{ scale: 1.02 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4 }}
-                  className="flex items-center gap-4 bg-[#123075] text-white rounded-lg shadow-md p-3 cursor-pointer hover:shadow-xl transition-shadow"
+                  className="flex items-start gap-3 sm:gap-4 bg-[#123075] text-white rounded-lg shadow-md p-3 sm:p-4 cursor-pointer hover:shadow-xl transition-all duration-300"
                 >
                   <img
                     src={blog.image}
                     alt={blog.title}
-                    className="w-20 h-16 object-cover rounded-md flex-shrink-0"
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-md flex-shrink-0"
                   />
-                  <div>
-                    <h3 className="text-md font-semibold hover:text-[#2575FC] transition-colors">
+                  <div className="flex-1">
+                    <div className="flex items-center mb-1 sm:mb-2">
+                      <span className="text-xs bg-[#E48824] px-2 py-1 rounded">
+                        {blog.date}
+                      </span>
+                    </div>
+                    <h3 className="text-sm sm:text-md font-semibold hover:text-[#2575FC] transition-colors line-clamp-2">
                       {blog.title}
                     </h3>
+                    <p className="text-xs text-gray-300 mt-1 line-clamp-2">
+                      {blog.description}
+                    </p>
                   </div>
                 </motion.div>
               ))}
@@ -81,13 +137,13 @@ const Blogs = () => {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeUp}
-              className="text-3xl font-semibold mb-6 text-[#E48824]"
+              className="text-2xl sm:text-3xl font-semibold mb-4 sm:mb-6 text-[#E48824]"
             >
               All Blogs
             </motion.h2>
 
             <motion.div
-              className="grid grid-cols-1 sm:grid-cols-2 gap-8"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 justify-items-center sm:justify-items-start"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -99,43 +155,30 @@ const Blogs = () => {
                 },
               }}
             >
-              {currentBlogs.map((blog) => (
-                <motion.div
-                  key={blog.id}
-                  variants={fadeUp}
-                  whileHover={{ scale: 1.05 }}
-                  className="cursor-pointer"
-                  onClick={() => goToBlogDetail(blog.id)}
-                >
-                  <BlogCard
-                    image={blog.image}
-                    title={blog.title}
-                    description={blog.description}
-                    buttonText="Read More"
-                  />
-                </motion.div>
-              ))}
+              {reversedBlogs.length > 0 ? (
+                reversedBlogs.map((blog) => (
+                  <motion.div
+                    key={blog.id}
+                    variants={fadeUp}
+                    className="cursor-pointer w-full max-w-sm sm:max-w-none"
+                    onClick={() => goToBlogDetail(blog.id)}
+                  >
+                    <BlogCard
+                      image={blog.image}
+                      title={blog.title}
+                      description={blog.description}
+                      buttonText="Read More"
+                      date={blog.date}
+                      author={blog.author}
+                    />
+                  </motion.div>
+                ))
+              ) : (
+                <div className="col-span-2 text-center py-8 sm:py-12">
+                  <p className="text-gray-500 text-base sm:text-lg">No blogs found</p>
+                </div>
+              )}
             </motion.div>
-
-            {/* Pagination */}
-            <div className="flex justify-center mt-8 space-x-3 flex-wrap gap-2">
-              {Array.from({ length: totalPages }, (_, index) => (
-                <motion.button
-                  key={index + 1}
-                  onClick={() => goToPage(index + 1)}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`px-5 py-2 rounded font-medium focus:outline-none focus:ring-2 focus:ring-[#E48824] transition
-                    ${
-                      currentPage === index + 1
-                        ? "bg-[#E48824] text-white"
-                        : "bg-orange-100 text-[#E48824]"
-                    }`}
-                >
-                  {index + 1}
-                </motion.button>
-              ))}
-            </div>
           </section>
         </div>
       </div>

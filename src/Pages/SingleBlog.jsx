@@ -25,7 +25,7 @@ const SingleBlog = () => {
     <div>
       <Navbar />
       <motion.div
-        className="max-w-4xl mx-auto px-6 py-12 mt-10 bg-[#123075] rounded-bl-2xl shadow-lg text-white"
+        className="max-w-4xl mx-auto px-6 py-12 mt-20 bg-[#123075] rounded-bl-2xl shadow-lg text-white"
         initial="hidden"
         animate="visible"
         variants={fadeInUp}
