@@ -23,7 +23,7 @@ const ProjectSection = () => {
   };
 
   return (
-    <section className="flex flex-col mb-20 items-center bg-white">
+    <section className="flex flex-col mb-5 items-center bg-white">
       <motion.div
         ref={ref}
         variants={containerVariants}

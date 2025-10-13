@@ -35,7 +35,7 @@ const GetStarted = () => {
   return (
     <section
       ref={ref}
-      className="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-20"
+      className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-10 md:gap-20"
     >
       <motion.div
         className="md:w-1/2"

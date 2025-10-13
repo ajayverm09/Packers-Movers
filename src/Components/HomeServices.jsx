@@ -67,7 +67,7 @@ const Services = () => {
   }, [controls, inView]);
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-8 bg-white">
       {/* Heading */}
       <div className="text-center mb-12 px-4 md:px-0">
         <p className="text-sm font-semibold text-indigo-700 tracking-wider uppercase">

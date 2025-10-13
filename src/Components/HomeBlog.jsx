@@ -39,7 +39,7 @@ const fadeInUp = {
 
 const BlogSection = () => {
   return (
-    <section className="py-16 bg-white text-center px-4 md:px-0">
+    <section className="py-4 bg-white text-center px-4 md:px-0">
       {/* Heading */}
       <p className="text-indigo-900 font-semibold uppercase">Latest News</p>
       <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-12 max-w-4xl mx-auto">

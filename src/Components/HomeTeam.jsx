@@ -46,7 +46,7 @@ const TeamSection = () => {
   }, [controls, inView]);
 
   return (
-    <section className="py-16 bg-white text-center px-4 sm:px-6 lg:px-8">
+    <section className="py-4 bg-white text-center px-4 sm:px-6 lg:px-8">
       {/* Heading */}
       <p className="text-indigo-900 font-semibold uppercase tracking-wider">Our Team</p>
       <h2 className="text-3xl md:text-4xl font-bold mt-2 mb-12 max-w-3xl mx-auto">
