@@ -13,7 +13,7 @@ import HomeBlog from '../Components/HomeBlog'
 const Home = () => {
   return (
     <div>
-      <HomeHero/>
+      <Home      Hero/>
       <HomeInfo/>
       <HomeWork/>
       <HomeAbout/>
